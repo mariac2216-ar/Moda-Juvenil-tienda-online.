@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moda Mary</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<a href="https://wa.me/9241789298" class="whatsapp" target="_blank">
+    💬
+</a>
+
+<body>
+<script src="https://www.paypal.com/sdk/js?client-id=sb&currency=MXN"></script>
+
+
+
+<header>
+  <h1>Moda Mary</h1>
+  <button id="btn-carrito">🛒 Carrito (<span id="contador">0</span>)</button>
+</header>
+
+<section class="productos">
+  <div class="producto">
+    <img src="camisa-negra-puo-frances.jpeg" alt="Camisa">
+    <h3>Camisa Negra</h3>
+    <p>$250</p>
+    <button onclick="agregarCarrito('Camisa Negra', 250)">Agregar</button>
+  </div>
+
+  <div class="producto">
+    <img src="pantalonnn.jpg" alt="Pantalón">
+    <h3>Pantalón</h3>
+    <p>$400</p>
+    <button onclick="agregarCarrito('Pantalón', 400)">Agregar</button>
+  </div>
+
+  <div class="producto">
+    <img src="chaqueta.jpeg" alt="Chamarra">
+    <h3>Chamarra</h3>
+    <p>$600</p>
+    <button onclick="agregarCarrito('Chamarra', 600)">Agregar</button>
+  </div>
+
+  <div class="producto">
+    <img src="43341-vestido-azul-rey.jpeg" alt="Vestido">
+    <h3>Vestido</h3>
+    <p>$500</p>
+    <button onclick="agregarCarrito('Vestido', 500)">Agregar</button>
+  </div>
+</section>
+
+<!-- CARRITO -->
+<div id="carrito" class="carrito oculto">
+  <h2>🛒 Tu carrito</h2>
+  <div id="lista-carrito"></div>
+  <h3>Total: $<span id="total">0</span></h3>
+  <button onclick="finalizarCompra()">Finalizar compra</button>
+  <button onclick="cerrarCarrito()">Cerrar</button>
+</div>
+<div id="pago" class="carrito oculto">
+  <div id="resumen" class="resumen">
+  <h3>Resumen de tu compra</h3>
+  <div id="resumen-productos"></div>
+  <p class="total-resumen">Total: $<span id="total-resumen">0</span></p>
+</div>
+
+<div class="envio">
+  <h3>Dirección de envío</h3>
+
+  <input type="text" id="nombreEnvio" placeholder="Nombre completo" required>
+  <input type="text" id="direccion" placeholder="Dirección" required>
+  <input type="text" id="ciudad" placeholder="Ciudad" required>
+  <input type="text" id="codigoPostal" placeholder="Código Postal" required>
+</div>
+
+
+
+  <h2>Pago con tarjeta</h2>
+<!-- PayPal -->
+<div id="paypal-button-container"></div>
+
+  <input type="text" placeholder="Nombre en la tarjeta">
+  <input type="text" placeholder="Número de tarjeta">
+  <input type="text" placeholder="MM/AA">
+  <input type="text" placeholder="CVV">
+
+  <button onclick="pagar()">Pagar</button>
+  <button onclick="cancelarCompra()" class="cancelar">Cancelar</button>
+</div>
+
+
+
+
+
+
+<!-- CONTACTO -->
+<section class="contacto">
+  <h2>Contáctanos</h2>
+  <form action="https://formspree.io/f/xpqwpejw" method="POST">
+    <input type="text" name="nombre" placeholder="Nombre" required>
+    <input type="email" name="email" placeholder="Correo electrónico" required>
+    <textarea name="mensaje" placeholder="Mensaje" required></textarea>
+    <button type="submit">Enviar</button>
+  </form>
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  paypal.Buttons({
+    createOrder: function(data, actions) {
+      return actions.order.create({
+        purchase_units: [{
+          amount: {
+            value: document.getElementById("total").textContent || "0"
+          }
+        }]
+      });
+    },
+    onApprove: function(data, actions) {
+      return actions.order.capture().then(function(details) {
+        alert("Pago realizado con PayPal ✅");
+
+        enviarWhatsApp("PayPal");
+        vaciarCarrito();
+        document.getElementById("pago").classList.add("oculto");
+      });
+    }
+  }).render('#paypal-button-container');
+});
+</script>
+
+
+
+<footer>
+  © 2026 Moda Mary
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
